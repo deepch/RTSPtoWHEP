@@ -1,0 +1,19 @@
+{
+  "server": {
+    "http_port": ":8083",
+    "token": "",
+    "ice_servers": [],
+    "ice_username": "",
+    "ice_credential": "",
+    "ice_candidates": [],
+    "webrtc_port_min": 0,
+    "webrtc_port_max": 0
+  },
+  "streams": {
+    "cam1": {
+      "url": "rtsp://admin:admin@192.168.1.10:554/Streaming/Channels/101",
+      "on_demand": true,
+      "disable_audio": false
+    }
+  }
+}
