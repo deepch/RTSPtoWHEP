@@ -1,5 +1,8 @@
 # WHEP API
 
+The player pages (`/`, `/stream/player/{name}`, `/grid`) are described in
+the [guide](guide.md#players); this page is the WHEP endpoint.
+
 Every stream in `config.json` is a WHEP endpoint at `/whep/{name}`. The
 server only sends media; the player only receives.
 
@@ -28,8 +31,8 @@ o=- ...
 
 The answer has one sendonly track per playable camera track: H.264 video,
 PCMA/PCMU/Opus audio. An offered track the camera does not have, or that
-cannot be sent (AAC, H.265), gets no media. The player needs no data
-channel.
+cannot be sent (AAC, H.265), is answered `a=inactive`, so the player does
+not wait for it. The player needs no data channel.
 
 ## Stop a session
 
