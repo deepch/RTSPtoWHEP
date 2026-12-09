@@ -16,8 +16,9 @@ import (
 	"github.com/deepch/vdk/codec"
 	"github.com/deepch/vdk/codec/aacparser"
 	"github.com/deepch/vdk/codec/h264parser"
-	"github.com/deepch/vdk/format/whep"
 	"github.com/pion/webrtc/v4"
+
+	"github.com/deepch/RTSPtoWHEP/internal/whep"
 )
 
 var (
@@ -276,7 +277,7 @@ func TestPages(t *testing.T) {
 	}
 }
 
-// A camera with nothing WHEP can send gets 406 from vdk format/whep.
+// A camera with nothing WHEP can send gets 406 from internal/whep.
 func TestNoPlayableTrack(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

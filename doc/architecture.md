@@ -62,20 +62,19 @@ per player.
 | `main.go` | flags, config, wiring, shutdown |
 | `internal/config` | `config.json`: parse, defaults, validation, warnings for unknown keys |
 | `internal/server` | player pages, `/whep/` mount, `max_viewers`, the relay viewer as an `av.DemuxCloser` |
+| `internal/whep` | the WHEP endpoint: `POST`/`DELETE`, `Location`, Bearer token, CORS, one `webrtcv4` peer per session |
 | vdk `av/relay` | one RTSP session per stream (vdk `format/rtsp`), reconnects, on-demand start and stop, fan-out |
-| vdk `format/whep` | the WHEP endpoint: `POST`/`DELETE`, `Location`, Bearer token, CORS, one `webrtcv4` peer per session |
 
-The server package does not touch WebRTC itself. It hands vdk
-`format/whep` an `Open(name)` function; `whep` asks it for a stream's
-codecs when an offer arrives and reads packets from it once the peer is
-connected.
+The server package does not touch WebRTC itself. It hands `internal/whep`
+an `Open(name)` function; `whep` asks it for a stream's codecs when an
+offer arrives and reads packets from it once the peer is connected.
 
 ## Starting playback
 
 ```mermaid
 sequenceDiagram
     participant P as Player
-    participant W as format/whep
+    participant W as internal/whep
     participant S as internal/server
     participant R as av/relay
     participant C as Camera
@@ -127,7 +126,7 @@ audio) are answered `inactive`, so the player does not wait for them.
 | What | How long | Where |
 |---|---|---|
 | codecs of an on-demand stream for an offer | 10 s | `internal/server` |
-| ICE candidates in the answer | 2 s | vdk `format/whep` |
+| ICE candidates in the answer | 2 s | `internal/whep` |
 | player connects after the answer | 30 s | vdk `format/webrtcv4` |
 | no packets for a session | 30 s | `internal/server` |
 | on-demand stream without viewers | 20 s | vdk `av/relay` |

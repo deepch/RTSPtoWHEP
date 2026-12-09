@@ -18,10 +18,10 @@ import (
 	"time"
 
 	"github.com/deepch/vdk/av/relay"
-	"github.com/deepch/vdk/format/whep"
 
 	"github.com/deepch/RTSPtoWHEP/internal/config"
 	"github.com/deepch/RTSPtoWHEP/internal/server"
+	"github.com/deepch/RTSPtoWHEP/internal/whep"
 )
 
 //go:embed web

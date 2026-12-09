@@ -108,14 +108,14 @@ flowchart LR
 Схемы последовательности и жизненного цикла — в
 [doc/architecture.md](doc/architecture.md).
 
-Код — два пакета проекта и два пакета vdk:
+Код — три пакета проекта и один пакет vdk:
 
 | Пакет | Задача |
 |---|---|
 | `internal/config` | `config.json`: разбор, значения по умолчанию, проверка |
 | `internal/server` | страницы, WHEP-адрес, `max_viewers`, поток → WHEP-зритель |
+| `internal/whep` | WHEP-сессии: offer/answer, `Location`, `DELETE`, токен, WebRTC-пиры |
 | vdk `av/relay` | RTSP-сессии (vdk `format/rtsp`), переподключения, раздача зрителям |
-| vdk `format/whep` | WHEP-сессии: offer/answer, `Location`, `DELETE`, токен, WebRTC-пиры |
 
 `main.go` связывает их вместе и обрабатывает флаги и завершение работы.
 
