@@ -16,7 +16,8 @@ import (
 
 	"github.com/deepch/vdk/av"
 	"github.com/deepch/vdk/av/relay"
-	"github.com/deepch/vdk/format/whep"
+
+	"github.com/deepch/RTSPtoWHEP/internal/whep"
 )
 
 // Options configure the server.
@@ -92,7 +93,7 @@ func (s *Server) Close() error { return s.whep.Close() }
 // Sessions returns the number of connected players.
 func (s *Server) Sessions() int { return s.whep.Sessions() }
 
-// open gives vdk format/whep one viewer of a configured stream.
+// open gives internal/whep one viewer of a configured stream.
 func (s *Server) open(name string) (av.DemuxCloser, error) {
 	st, ok := s.hub.Get(name)
 	if !ok {

@@ -15,7 +15,7 @@ import (
 var ErrNoPackets = errors.New("no packets for the viewer")
 
 // viewer is one WHEP player of a relay stream, as the av.DemuxCloser that
-// vdk format/whep reads. It subscribes on the first ReadPacket, which
+// internal/whep reads. It subscribes on the first ReadPacket, which
 // whep.Server calls once the WebRTC peer is connected: packets sent
 // earlier would be dropped, and an always-on stream's cached GOP then
 // starts the picture at once.

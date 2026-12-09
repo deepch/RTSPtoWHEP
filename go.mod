@@ -3,7 +3,7 @@ module github.com/deepch/RTSPtoWHEP
 go 1.25.0
 
 require (
-	github.com/deepch/vdk v0.0.33-0.20261206192323-7174c5423bd6
+	github.com/deepch/vdk v0.0.34
 	github.com/pion/webrtc/v4 v4.2.29
 )
 

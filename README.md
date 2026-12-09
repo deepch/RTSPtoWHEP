@@ -108,14 +108,14 @@ flowchart LR
 [doc/architecture.md](doc/architecture.md) has the sequence and lifecycle
 diagrams.
 
-The code is two packages and two vdk packages:
+The code is three packages and one vdk package:
 
 | Package | Job |
 |---|---|
 | `internal/config` | `config.json`: parse, defaults, validation |
 | `internal/server` | pages, the WHEP endpoint, `max_viewers`, stream → WHEP viewer |
+| `internal/whep` | WHEP sessions: offer/answer, `Location`, `DELETE`, token, WebRTC peers |
 | vdk `av/relay` | RTSP sessions (vdk `format/rtsp`), reconnects, fan-out to viewers |
-| vdk `format/whep` | WHEP sessions: offer/answer, `Location`, `DELETE`, token, WebRTC peers |
 
 `main.go` wires them together and handles flags and shutdown.
 
