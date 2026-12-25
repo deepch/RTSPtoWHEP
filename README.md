@@ -39,7 +39,7 @@ browser.
 
 ## Quick start
 
-Requires Go 1.25 or newer.
+Requires Go 1.26 or newer.
 
 ```bash
 git clone https://github.com/deepch/RTSPtoWHEP
