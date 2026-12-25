@@ -40,7 +40,7 @@ ffmpeg, без GStreamer и без перекодирования: H.264 с ка
 
 ## Быстрый старт
 
-Нужен Go 1.25 или новее.
+Нужен Go 1.26 или новее.
 
 ```bash
 git clone https://github.com/deepch/RTSPtoWHEP
