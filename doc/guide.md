@@ -77,11 +77,11 @@ Open <http://127.0.0.1:8083/stream/player/test>.
 
 | Vendor | URL |
 |---|---|
-| Hikvision | `rtsp://user:pass@ip:554/Streaming/Channels/101` (102 for the substream) |
-| Dahua | `rtsp://user:pass@ip:554/cam/realmonitor?channel=1&subtype=0` |
-| Uniview | `rtsp://user:pass@ip:554/unicast/c1/s0/live` |
-| Reolink | `rtsp://user:pass@ip:554/h264Preview_01_main` |
-| Axis | `rtsp://user:pass@ip/axis-media/media.amp` |
+| Hikvision | `rtsp://camera.example:554/Streaming/Channels/101` (102 for the substream) |
+| Dahua | `rtsp://camera.example:554/cam/realmonitor?channel=1&subtype=0` |
+| Uniview | `rtsp://camera.example:554/unicast/c1/s0/live` |
+| Reolink | `rtsp://camera.example:554/h264Preview_01_main` |
+| Axis | `rtsp://camera.example/axis-media/media.amp` |
 
 Percent-encode special characters in the password: `@` → `%40`, `#` →
 `%23`. Set the camera to H.264 and G.711 (or no audio): H.265 and AAC are

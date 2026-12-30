@@ -11,7 +11,7 @@
   },
   "streams": {
     "cam1": {
-      "url": "rtsp://admin:admin@192.168.1.10:554/Streaming/Channels/101",
+      "url": "rtsp://127.0.0.1:8554/demo",
       "on_demand": true,
       "disable_audio": false
     }

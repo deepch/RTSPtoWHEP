@@ -1,6 +1,14 @@
-[English](README.md) · **Русский**
+[English](README.md) · **Русский** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 # RTSPtoWHEP
+
+[![Go 1.26.0](https://img.shields.io/badge/Go-1.26.0-007d9c)](go.mod) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Руководство](doc/guide.md) · [API](doc/api.md) · [Конфигурация](config.json) · [Compose](doc/compose.yaml) · [Сборка из исходников](go.mod)
+
+**Путь медиаданных** · RTSP → WHEP · H.264 · G.711 / Opus
+
+Отправьте предложение SDP на адрес WHEP. Для завершения сеанса используйте полученный Location.
 
 Смотрите RTSP-камеры по WHEP. Один небольшой бинарный файл на Go, без
 ffmpeg, без GStreamer и без перекодирования: H.264 с камеры уходит в плеер
@@ -135,7 +143,7 @@ flowchart LR
   },
   "streams": {
     "cam1": {
-      "url": "rtsp://admin:admin@192.168.1.10:554/Streaming/Channels/101",
+      "url": "rtsp://127.0.0.1:554/Streaming/Channels/101",
       "on_demand": true,
       "disable_audio": false
     }
@@ -213,3 +221,75 @@ answer, пакеты H.264 и G.711, `DELETE`, токен, `max_viewers`, AAC.
 
 MIT. Авторы: [deepch](https://github.com/deepch) (стриминг),
 [vdalex25](https://github.com/vdalex25) (веб-интерфейс из RTSPtoWebRTC).
+
+## Локальный запуск · Go 1.26.0+
+
+Используйте свой тестовый источник. Храните пароли вне рабочей копии. Запускайте по одному серверу. Перед совместным использованием замените пример адресом своего источника.
+
+```sh
+git clone https://github.com/deepch/RTSPtoWHEP.git
+cd RTSPtoWHEP
+go run . -config config.json
+```
+
+### Конфигурация · [config.json](config.json)
+
+```json
+{
+  "server": {
+    "http_port": ":8083",
+    "token": "",
+    "ice_servers": [],
+    "ice_username": "",
+    "ice_credential": "",
+    "ice_candidates": [],
+    "webrtc_port_min": 0,
+    "webrtc_port_max": 0
+  },
+  "streams": {
+    "cam1": {
+      "url": "rtsp://127.0.0.1:8554/demo",
+      "on_demand": true,
+      "disable_audio": false
+    }
+  }
+}
+```
+
+[MediaMTX](https://github.com/bluenviron/mediamtx) + FFmpeg · localhost
+
+```sh
+ffmpeg -re -f lavfi -i testsrc2=size=640x360:rate=25 -c:v libx264 -bf 0 -g 25 -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/demo
+```
+
+Откройте страницу ниже. Если нет изображения, проверьте первый ключевой кадр, поддержку кодека и правила брандмауэра.
+
+<http://127.0.0.1:8083/stream/player/cam1> · [API](doc/api.md) `POST /whep/cam1`
+
+Выберите H.264 с коротким интервалом ключевых кадров. Для WebRTC проверьте ICE, даже если HTTP работает.
+
+### Docker Compose · Linux
+
+Соберите образ локально. Пример Compose использует сеть хоста в Linux. Работайте в частной сети.
+
+```sh
+docker compose -f doc/compose.yaml up --build
+```
+
+В контейнере локальный адрес ведёт в сам контейнер. Для источника на хосте укажите доступный адрес в отдельной копии конфигурации.
+
+Для сети bridge задайте эти поля в server и укажите доступный адрес хоста в ice_candidates. `webrtc_port_min=50000, webrtc_port_max=50100`.
+
+```sh
+docker build -t rtsptowhep:local .
+docker run --rm -p 8083:8083 -p 50000-50100:50000-50100/udp -v "$PWD/config.json:/app/config.json:ro" rtsptowhep:local
+```
+
+### Разработка
+
+```sh
+go test -short ./...
+python3 .github/check_docs.py
+```
+
+Связанные проекты · [RTSPtoWeb](https://github.com/deepch/RTSPtoWeb) · [RTSPtoWebRTC](https://github.com/deepch/RTSPtoWebRTC) · [vdk](https://github.com/deepch/vdk) · [MIT](LICENSE)
